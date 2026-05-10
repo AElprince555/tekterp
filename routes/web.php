@@ -1,7 +1,6 @@
 <?php
 
+use App\Livewire\SetupWizard;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('welcome');
-});
+Route::get('/setup', SetupWizard::class)->name('setup');
