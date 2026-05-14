@@ -2,7 +2,8 @@
 
 namespace Database\Seeders;
 
-use App\Models\User;
+use App\Models\General\World\Company;
+use App\Models\General\World\People;
 use Database\Seeders\System\ModulesSeeder;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
@@ -16,16 +17,13 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
-        ]);
         $this->call([
             SuperAdminSeeder::class,
             WorldSeeder::class,
             ModulesSeeder::class,
         ]);
+        Company::factory(100)->create();
+        People::factory(100)->create();
     }
 }

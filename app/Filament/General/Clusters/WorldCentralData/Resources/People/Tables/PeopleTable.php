@@ -86,7 +86,16 @@ class PeopleTable
                     ->searchable(),
                 TextColumn::make('department')
                     ->searchable(),
-                TextColumn::make('company_name')
+                TextColumn::make('company.name')
+                    ->label('Company')
+                    ->url(function (People $record): ?string {
+                        if (! $record->company) {
+                            return null;
+                        }
+                        return route('filament.general.world-central-data.resources.companies.view', [
+                            'record' => $record->company->id,
+                        ]);
+                    })
                     ->searchable(),
                 TextColumn::make('bank_name')
                     ->toggleable(isToggledHiddenByDefault: true)

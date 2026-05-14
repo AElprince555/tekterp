@@ -41,7 +41,6 @@ class PeopleResource extends Resource
     public static function getRelations(): array
     {
         return [
-            //
         ];
     }
 
@@ -50,7 +49,7 @@ class PeopleResource extends Resource
         return [
             'index' => ListPeople::route('/'),
             'create' => CreatePeople::route('/create'),
-            'view'=> ViewPeople::route('/{record}'),
+            'view' => ViewPeople::route('/{record}'),
             'edit' => EditPeople::route('/{record}/edit'),
         ];
     }

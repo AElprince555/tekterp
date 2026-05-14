@@ -13,7 +13,7 @@ use Nnjeim\World\Models\State;
 
 class People extends Model
 {
-    use SoftDeletes , HasFactory;
+    use HasFactory , SoftDeletes;
 
     protected $fillable = [
         'full_name',
@@ -29,7 +29,7 @@ class People extends Model
         'city_id',
         'job_title',
         'department',
-        'company_name',
+        'company_id',
         'bank_name',
         'iban',
         'user_related',
@@ -39,16 +39,24 @@ class People extends Model
     {
         return $this->belongsTo(Country::class);
     }
+
     public function state(): BelongsTo
     {
         return $this->belongsTo(State::class);
     }
+
     public function city(): BelongsTo
     {
         return $this->belongsTo(City::class);
     }
+
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
+    }
+
+    public function company(): BelongsTo
+    {
+        return $this->belongsTo(Company::class);
     }
 }

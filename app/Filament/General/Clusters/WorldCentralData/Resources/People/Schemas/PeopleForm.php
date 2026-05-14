@@ -29,7 +29,10 @@ class PeopleForm
 
                 TextInput::make('job_title'),
                 TextInput::make('department'),
-                TextInput::make('company_name'),
+                Select::make('company_id')
+                    ->relationship('company', 'name')
+                    ->searchable()
+                    ->optionsLimit(10),
                 TextInput::make('bank_name'),
                 TextInput::make('iban'),
                 Select::make('user_related_id')
