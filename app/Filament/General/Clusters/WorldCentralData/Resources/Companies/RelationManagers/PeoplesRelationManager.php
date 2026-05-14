@@ -18,6 +18,11 @@ class PeoplesRelationManager extends RelationManager
 
     protected static ?string $relatedResource = PeopleResource::class;
 
+    public function isReadOnly(): bool
+    {
+        return false;
+    }
+
     public function table(Table $table): Table
     {
         return $table
