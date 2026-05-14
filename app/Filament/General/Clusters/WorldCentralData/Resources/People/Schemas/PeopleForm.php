@@ -2,6 +2,7 @@
 
 namespace App\Filament\General\Clusters\WorldCentralData\Resources\People\Schemas;
 
+use App\Filament\Support\LocationPicker;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Schemas\Schema;
@@ -23,20 +24,8 @@ class PeopleForm
                 TextInput::make('phone')
                     ->tel(),
                 TextInput::make('address'),
-                Select::make('country_id')
-                    ->relationship('country', 'name')
-                    ->searchable()
-                    ->optionsLimit(10),
 
-                Select::make('state_id')
-                    ->relationship('state', 'name')
-                    ->searchable()
-                    ->optionsLimit(10),
-
-                Select::make('city_id')
-                    ->relationship('city', 'name')
-                    ->searchable()
-                    ->optionsLimit(10),
+                ...LocationPicker::make(),
 
                 TextInput::make('job_title'),
                 TextInput::make('department'),
